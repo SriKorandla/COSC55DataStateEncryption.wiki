@@ -29,7 +29,7 @@ Now, we want to install software on our instances! We installed apache on our ap
 On our application servers, we created quick php + html scripts to display information from the db. We know that we dont need to implement a lot of software, but we wanted our system to function in some way! Essentially, our database stores names, contact information, and image urls, which are displayed by the application servers. Here is our quick script, and our db on our database server shown through commands:
 
 
-![Screenshot 2024-08-17 at 9 46 30 PM](https://github.com/user-attachments/assets/5eb557ad-deb0-4351-a905-5be616af7ed
+![Screenshot 2024-08-17 at 9 46 30 PM](https://github.com/user-attachments/assets/5eb557ad-deb0-4351-a905-5be616af7ed0)
 ![Screenshot 2024-08-17 at 9 50 25 PM](https://github.com/user-attachments/assets/16836fb9-ba78-494e-a873-b7fb062e42fa)
-0)
+
 
