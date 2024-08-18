@@ -12,7 +12,7 @@ And the private subnnet to the NAT Gateway (we also connected the route tables h
 
 Now, we move into creating our security groups. We create one for the bastion host, one for application servers, and one for the database servers. We have screenshots of all of our groups below:
 ![Screenshot 2024-08-17 at 9 38 05 PM](https://github.com/user-attachments/assets/bc38af41-84c8-4b2b-8b2d-edfb7b17ab14)
-![Screenshot 2024-08-17 at 9 52 28 PM](https://github.com/user-attachments/assets/b4847487-4d9e-4ad4-9903-79d3f877272d)
+
 
 ![Screenshot 2024-08-17 at 9 38 22 PM](https://github.com/user-attachments/assets/af99bb70-3799-4d3c-9374-2c58fdec0e2b)
 ![Screenshot 2024-08-17 at 9 39 13 PM](https://github.com/user-attachments/assets/7818b5a6-f115-46c4-8c5a-efd7f8362a83)
@@ -33,5 +33,8 @@ On our application servers, we created quick php + html scripts to display infor
 
 ![Screenshot 2024-08-17 at 9 46 30 PM](https://github.com/user-attachments/assets/5eb557ad-deb0-4351-a905-5be616af7ed0)
 ![Screenshot 2024-08-17 at 9 50 25 PM](https://github.com/user-attachments/assets/16836fb9-ba78-494e-a873-b7fb062e42fa)
+
+We also set up a load balancer to distribute through the two servers if needed (unecessary in practical use, but good practice!):
+![Screenshot 2024-08-17 at 9 52 28 PM](https://github.com/user-attachments/assets/b4847487-4d9e-4ad4-9903-79d3f877272d)
 
 
