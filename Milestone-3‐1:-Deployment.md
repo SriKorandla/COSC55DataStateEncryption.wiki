@@ -38,3 +38,7 @@ We also set up a load balancer to distribute through the two servers if needed (
 ![Screenshot 2024-08-17 at 9 52 28 PM](https://github.com/user-attachments/assets/b4847487-4d9e-4ad4-9903-79d3f877272d)
 
 
+Next, we set up our S3 bucket to store images of the people in the directory:
+![Screenshot 2024-08-17 at 9 57 25 PM](https://github.com/user-attachments/assets/91225521-bec2-4f42-88f6-ab1cf554dd39)
+
+For now, we set up the bucket with Default Amazon Server side encryption, but will change it during milestone 4 for security purposes. In Milestone 4, we will further ensure security by encrypting data at rest, and create logging + system status functionality. For now, we have set up a preliminaryu cloud environment with some Security!
