@@ -1,4 +1,4 @@
-Deployment of our project went fairly smooth; the hardest part was getting started! We set up a brand new VPC with two subnets: a public subnet and a private subnet. The idea was that the database would love on the private subnet, and only be connected to the application server, which itself was only connected to by the bastion host. Here is the vpc below.
+Deployment of our project went fairly smooth; the hardest part was getting started! We couldnt help but start to implement some security solutions in this milestone to take some of the work off of us later. We set up a brand new VPC with two subnets: a public subnet and a private subnet. The idea was that the database would love on the private subnet, and only be connected to the application server, which itself was only connected to by the bastion host. Here is the vpc below.
 ![Screenshot 2024-08-17 at 9 29 57 PM](https://github.com/user-attachments/assets/71764fcb-ba1e-4ae7-ae97-101d8e0d48b6)
 
 These are the subnets: one public and one private:
@@ -42,4 +42,4 @@ Next, we set up two S3 buckets one to storeimages of the people in the directory
 ![Screenshot 2024-08-17 at 10 04 26 PM](https://github.com/user-attachments/assets/c2909acb-dcce-4b86-b591-43d03e3a942b)
 
 
-For now, we set up the bucket with Default Amazon Server side encryption, but will change it during milestone 4 for security purposes. In Milestone 4, we will further ensure security by encrypting data at rest, and create logging + system status functionality. For now, we have set up a preliminary cloud environment with some Security!
+For now, we set up the bucket with Default Amazon Server side encryption, but will change it during milestone 4 for security purposes. In Milestone 4, we will further ensure security by encrypting data at rest with KMS and keys managed by us, and create logging + system status functionality with cloudtrail and cloudwatch with the s3 buckets. For now, we have set up a preliminary cloud environment with some Security!
