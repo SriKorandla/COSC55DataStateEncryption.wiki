@@ -34,7 +34,7 @@ On our application servers, we created quick php + html scripts to display infor
 ![Screenshot 2024-08-17 at 9 46 30 PM](https://github.com/user-attachments/assets/5eb557ad-deb0-4351-a905-5be616af7ed0)
 ![Screenshot 2024-08-17 at 9 50 25 PM](https://github.com/user-attachments/assets/16836fb9-ba78-494e-a873-b7fb062e42fa)
 
-We also set up a load balancer to distribute through the two servers if needed (unecessary in practical use, but good practice!):
+We also wanted to set up a load balancer to distribute through the two servers if needed (unecessary in practical use, but good practice!). However, we could not get it working, as it needs two public subnets from different regions, but here is a screenshot below of us trying:
 ![Screenshot 2024-08-17 at 9 52 28 PM](https://github.com/user-attachments/assets/b4847487-4d9e-4ad4-9903-79d3f877272d)
 
 
