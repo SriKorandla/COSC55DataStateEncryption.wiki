@@ -1,1 +1,1 @@
-n
+First, we will start with IAM Roles! Unfortunately, we have realized that we cannot implement IAM on the AWS Console as we do not have adequate privelege, but Professor Goldstein told us it was alright to simply describe what our implementation of IAM roles would be.
