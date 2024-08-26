@@ -119,7 +119,12 @@ Additionally, we can now see that in our backup bucket, a folder for logs was cr
 ![Screenshot 2024-08-26 at 12 29 50 PM](https://github.com/user-attachments/assets/15010935-5037-4099-88a0-760848291572)
 
 
-That brings us to the end of CloudWatch and CloudTrail! 
+That brings us to the end of CloudWatch and CloudTrail! Now, we will use AWS Fleet Manager, a part of the Systems Manager, to streamline the administration and operational tasks of our AWS resources. It provides a suite of tools to automate common tasks, manage configurations, and maintain the environment. HOWEVER, once again, we ran into the issue with our learner account where we could not actually implement this because of our lack of roles. Ideally however, once we set up the Fleet Manager, we could use this to issue regular software patches if needed, check compliance, and automate routine tasks and processes.
 
+![Screenshot 2024-08-26 at 1 12 00 PM](https://github.com/user-attachments/assets/a9990ddb-fbcb-44e8-ad6b-530bc5b49bc3)
 
+We also would like to use the AWS Incident Manager, another part of the systems manager, to determine a plan of action. It is designed to streamline incident response by providing tools to coordinate and automate response efforts, track incidents, and communicate with stakeholders.
+![Screenshot 2024-08-26 at 1 14 46 PM](https://github.com/user-attachments/assets/a456924a-3e05-4023-bfff-e9ca7d57844a)
+
+Once again, we are blocked from physically implementing this, but would set up the incident manager, and create what AWS calls "runbooks" to automate their processes in the case of a given failure. We could also configure escalation policies. Most importantly, we would create notifications with the incidence manager through the contact channel feature. In Contact Channels, we can enter email, text, or even webhooks to notify. We would put the employee emails of certified administrators, and webhooks on a status website. For our escalation policies, we would escalate if an issue persists for over 30 minutes , and assign the relevant notification channels of administrators. We would then create the response plans around the notification channel and contact channel.
 
