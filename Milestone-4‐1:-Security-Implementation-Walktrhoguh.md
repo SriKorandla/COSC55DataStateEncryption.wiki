@@ -133,4 +133,4 @@ Next, we were planning to use AWS Macie to discover, classify, and protect sensi
 ![Screenshot 2024-08-26 at 2 42 29 PM](https://github.com/user-attachments/assets/d581cd19-e3be-4c5f-aa0c-a0bca8162b0e)
 ![Screenshot 2024-08-26 at 2 42 50 PM](https://github.com/user-attachments/assets/f6844fd2-e499-4c14-9cc9-ca6d184aa780)
 
-As with other services, we are blocked off with using Macie. 
+As you can see, AWS Rekognition has a built in face label, which is great for our use! With this, we can disgtinguish between images uploaded of employees, and other images for logos and styling that will be stored in the same bucket. However, before we get started, we need to set up AWS Lambda, which allows us to run code in response to various events, such as uploading to a s3 bucket. With a lambda function, we can trigger the Rekognition to run on the image, and then notify the administrator employees that a new file was uploaded.
