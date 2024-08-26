@@ -135,9 +135,19 @@ Next, we were planning to use AWS Macie to discover, classify, and protect sensi
 ![Screenshot 2024-08-26 at 2 42 29 PM](https://github.com/user-attachments/assets/d581cd19-e3be-4c5f-aa0c-a0bca8162b0e)
 ![Screenshot 2024-08-26 at 2 42 50 PM](https://github.com/user-attachments/assets/f6844fd2-e499-4c14-9cc9-ca6d184aa780)
 
-As you can see, AWS Rekognition has a built in face label, which is great for our use! With this, we can disgtinguish between images uploaded of employees, and other images for logos and styling that will be stored in the same bucket. However, before we get started, we need to set up AWS Lambda, which allows us to run code in response to various events, such as uploading to a s3 bucket. With a lambda function, we can trigger the Rekognition to run on the image, and then notify the administrator employees that a new file was uploaded.
+As you can see, AWS Rekognition has a built in face label, which is great for our use! With this, we can distinguish between images uploaded of employees, and other images for logos and styling that will be stored in the same bucket. However, before we get started, we need to set up AWS Lambda, which allows us to run code in response to various events, such as uploading to a s3 bucket. With a lambda function, we can trigger the Rekognition to run on the image, and then notify the administrator employees that a new file was uploaded.
 
-To wrap up, we enable AWS GuardDuty: 
+First, we must go to the Lambda, and create a new function:
+![Screenshot 2024-08-26 at 5 05 29 PM](https://github.com/user-attachments/assets/19c1df9b-96fe-4d56-8eec-14922bbd83dd)
+![Screenshot 2024-08-26 at 5 06 16 PM](https://github.com/user-attachments/assets/a5daf889-7638-44bd-8aa4-169bfd73e65d)
+
+We used the LabRole role, as we could obviously not create our own roles, and were forced to select a role, but pretend that a sensible role was selected. Here is our code for the function, which will scan with Rekognition on upload, and tag the images:
+![Screenshot 2024-08-26 at 5 15 46 PM](https://github.com/user-attachments/assets/64fe34a6-5871-48c9-8949-7b16b45c1a4c)
+
+Now, we go back to the S3 console, and go to the S3 Events, and create a new event notification on image upload, and select the new lambda function we created, meaning our images should now be tagged on upload: 
+![Screenshot 2024-08-26 at 5 12 31 PM](https://github.com/user-attachments/assets/3fe8c84e-9e63-4fef-aa4b-48fdcaa85d8c)
+
+To wrap up our walkthrough, we enable AWS GuardDuty: 
 ![Screenshot 2024-08-26 at 2 59 01 PM](https://github.com/user-attachments/assets/8e078850-a52e-440e-98a4-65befeade381)
 
 GuardDuty is a managed threat detection service that continuously monitors and analyzes AWS accounts and workloads for malicious or unauthorized activity. It uses machine learning,  to identify potential security threats and provides actionable insights to help you respond to them. There is two types: one that will allow for S3 Malware scans, and an entire system that will allow for comprehensive scanning of the entire environment. Although it may be overkill to have the entire system under GuardDuty, given our other integrated detection systems, we decided to enable it as such because more security is always better than less! We can also scan our instances through this:
@@ -151,5 +161,5 @@ As you can see, we cannot actually implement this because of a lack of permissio
 ![Screenshot 2024-08-26 at 3 07 56 PM](https://github.com/user-attachments/assets/cbd437dd-b258-4874-92fc-d86469d6f9ed)
 ![Screenshot 2024-08-26 at 5 02 35 PM](https://github.com/user-attachments/assets/84e98e45-b8b8-457a-b46c-83673dd4180a)
 
-As you can see, we have a clean scan!
+As you can see, we have a clean scan! And with that, we wrap up our implementation walkthrough - check the Summary for
 
