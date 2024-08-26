@@ -47,12 +47,46 @@ and attach it to the application server:
 ![Screenshot 2024-08-25 at 10 04 41 PM](https://github.com/user-attachments/assets/7034eb7d-b119-476a-8e7a-1b8146230f77)
 
 Now, we must format the new drive for use! We ssh into our instance through our bastion host, and check to see if the volume is listed:
+![Screenshot 2024-08-26 at 11 52 29 AM](https://github.com/user-attachments/assets/537f34e1-4318-45bb-8b49-01c730f385d6)
+
 
 Then, we format it, create a mount point, and verify the mount:
+![Screenshot 2024-08-26 at 11 53 08 AM](https://github.com/user-attachments/assets/f4c3c013-476f-4aa3-8a55-f0e0efdb1a22)
+![Screenshot 2024-08-26 at 11 54 20 AM](https://github.com/user-attachments/assets/df9c14b3-54cf-4848-bc37-21f6cfa46133)
 
-Because we want it to mount on the instance starting up, we edit our fstab file, and add a newline for the volume
+
+Because we want it to mount on the instance starting up, we edit our fstab file, and add a newline for the volume:
+![Screenshot 2024-08-26 at 11 55 20 AM](https://github.com/user-attachments/assets/2a5b0cb8-107e-49c4-b5e5-0e1de1788c47)
 
 We then repeated this for all the instances we had. 
+
+Now, we will make sure that we have succesfully enforced https when making s3 bucket calls to ensure safety of data in transit. We will enforce https through bucket policy. First, we need to create a bucket policy (below we can see that there is no bucket policy on our bucket to store employee pictures, which need to be safeguarded in transit):
+![Screenshot 2024-08-26 at 11 57 43 AM](https://github.com/user-attachments/assets/1f79a43c-3cad-4fe9-a4fb-dc3e4d3b8711)
+
+We tried to add the following bucket policy to ensure https:
+![Screenshot 2024-08-26 at 12 01 54 PM](https://github.com/user-attachments/assets/e4e10e6b-7a59-4cbc-8a10-1f9fef07cfb8)
+
+However, as you can see, we do not have the proper permission to enable this bucket policy, so we will proceed as if we actually were able to enforce it.
+
+We would do the same for the s3 backup bucket as well:
+![Screenshot 2024-08-26 at 12 04 23 PM](https://github.com/user-attachments/assets/420352fa-f623-4c24-b39e-bfbf8b0b7265)
+
+
+Now we will move onto CloudWatch and CloudTrail! We will start with CloudWatch, which is helps us track metrics, collect and monitor log files, and set alarms for various AWS services we have used. we do this through the command line on our instances. We will demonstrate with an application server instance, as we have previously demonstrated on our application server:
+
+First we install the cloudwatch agent:
+![Screenshot 2024-08-26 at 12 09 07 PM](https://github.com/user-attachments/assets/ffe19361-6919-4a41-a34f-9446ee65ca55)
+
+Then we create a config file:
+
+![Screenshot 2024-08-26 at 12 16 07 PM](https://github.com/user-attachments/assets/6688dff2-a0ba-435b-9636-f823013495d7)
+
+and start with the following commands:
+![Screenshot 2024-08-26 at 12 18 08 PM](https://github.com/user-attachments/assets/3047a7e9-acfb-4b35-8c49-55d7123a927f)
+
+Once again, we repeated this for our instances. 
+
+
 
 
 
