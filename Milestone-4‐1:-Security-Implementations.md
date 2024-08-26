@@ -14,3 +14,10 @@ For the application server, we need to give access to read from the S3 bucket to
 
 Next, we will enable MFA for all users accessing the AWS console and AWS CLI, which we believe is incredibly important for security. We also cannot show this, as this requires a user to be created, which we cannot do, but we would do this hypothetically by clicking on a user, then the security credentials tab, then click enable MFA, which would then prompt the user to open up a MFA application such as Google Auth or Authy and to scan the QR code on screen if they chose a Virtual MFA device. If they did U2F, they would need to physically insert the device, and if they did hardware, they would be required to input two codes from the hardware device. We believe that a U2F key would be the best implementation for our uses.
 
+Now, we will modify our Network ACLs, which allow traffic between subnets. Although we set up our security groups previously, we have not set this up fully. 
+![Screenshot 2024-08-25 at 8 03 54 PM](https://github.com/user-attachments/assets/2d9aaa86-9bdf-40b6-832f-e4a1842efc4b)
+
+As you can see, by default, it allows inbound traffic from all sources. We can restrict the inbound traffic to the ssh server from a private network, (in our case, the company's private network), to prevent an ssh into the system from any location and any computer. Because we have no actual ip for the company, we will be using Dartmouth's, which CIDR block is: 129.170.0.0/16. Ideally, we would want to only link secure computers that have fixed IP addresses, but we do not have the power to do that, as this would require access to Dartmouth's network! Hence, we simply did all of the hypothetical organization, but would recommend only specifying specific computers that have ssh access. Here is a screenshot below:
+![Screenshot 2024-08-25 at 8 10 26 PM](https://github.com/user-attachments/assets/992602a7-1348-4eb6-8ff4-fd9ae44884c1)
+
+Now, we will set up VPC Flow logs, which will log traffic to the VPC. We can choose to log accepted or rejected traffic, or all traffic. We will choose to log all traffic.
