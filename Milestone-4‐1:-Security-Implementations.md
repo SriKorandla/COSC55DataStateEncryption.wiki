@@ -23,9 +23,37 @@ As you can see, by default, it allows inbound traffic from all sources. We can r
 Now, we will set up VPC Flow logs, which will log traffic to the VPC. We can choose to log accepted or rejected traffic, or all traffic. We will choose to log all traffic. We will choose to send this to cloudWatch logs. We would also allow administrators to public flow logs, but cannot because of us not being able to create user groups and roles. Here is a flow log below.
 ![Screenshot 2024-08-25 at 8 20 11 PM](https://github.com/user-attachments/assets/ab1e07a9-034c-4910-95ba-cfe0eebb7b00)
 
-Now, we will work on encryption! Our s3 buckets are already encrypted, but now we want to encrypt our EC2 instances themselves! However, we first need to generate keys, which we will use AWS KMS for. We will create a key for the bastion host, a key for the application servers, and a key for the database servers. Here are our keys after creation (we already created a key for our bucket when setting it up):
-![Screenshot 2024-08-25 at 9 43 28 PM](https://github.com/user-attachments/assets/b48ff0e0-2d27-4503-beb9-875b6e5f9055)
+Now, we will work on encryption! Our s3 buckets are already encrypted, but now we want to encrypt our EC2 instances themselves! However, we first need to generate keys, which we will use AWS KMS for. We will create a key for the bastion host, a key for the application servers, and a key for the database servers. Here are our keys after creation (we already created a key for our bucket when setting it up, and ignore the duplicates- the first time around, we accidentally created asymmetric keys, which we cannot use to encrypt volumes! We later deleted these):
+
+![Screenshot 2024-08-25 at 10 02 09 PM](https://github.com/user-attachments/assets/e70da940-d7b2-45c9-b1a1-ef0e903d5c40)
 
 Now, we can move onto encrypting volumes for storage. We ran into an issue here: once you create an instance, you cannot encrypt the volume. We have to actually create a new volume, attach it to the instance, and then migrate our data over to the new volume, and tell the instance to essentially use that volume instead. We need to create snapshots of our previous volumes, and then recreate them with encryption this time.
+
+First we create a snapshot of the unencrypted volume (we will be showing our application server as to not bombard you all with screenshots):
+![Screenshot 2024-08-25 at 9 49 53 PM](https://github.com/user-attachments/assets/236a9c15-d2ff-4899-96f6-c9c29013a073)
+
+Then, we created a copy of the snapshot, encrypted with the proper key:
+
+![Screenshot 2024-08-25 at 9 57 03 PM](https://github.com/user-attachments/assets/bc1f63f7-24a6-4491-a2a6-c6c50de665c1)
+
+Which gives us two snapshots: the original unencrypted, and the encrypted:
+
+![Screenshot 2024-08-25 at 9 57 52 PM](https://github.com/user-attachments/assets/2db432f9-0d5f-4208-bb50-a247cb422793)
+
+Next we create a volume from the snapshot:
+![Screenshot 2024-08-25 at 10 03 25 PM](https://github.com/user-attachments/assets/0840805a-5509-48b2-913f-98c17d38676f)
+
+and attach it to the application server: 
+![Screenshot 2024-08-25 at 10 04 41 PM](https://github.com/user-attachments/assets/7034eb7d-b119-476a-8e7a-1b8146230f77)
+
+Now, we must format the new drive for use! We ssh into our instance through our bastion host, and check to see if the volume is listed:
+
+Then, we format it, create a mount point, and verify the mount:
+
+Because we want it to mount on the instance starting up, we edit our fstab file, and add a newline for the volume
+
+We then repeated this for all the instances we had. 
+
+
 
 
