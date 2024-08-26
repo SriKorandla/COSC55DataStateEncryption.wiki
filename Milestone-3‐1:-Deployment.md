@@ -34,7 +34,7 @@ On our application servers, we created quick php + html scripts to display infor
 ![Screenshot 2024-08-17 at 9 46 30 PM](https://github.com/user-attachments/assets/5eb557ad-deb0-4351-a905-5be616af7ed0)
 ![Screenshot 2024-08-17 at 9 50 25 PM](https://github.com/user-attachments/assets/16836fb9-ba78-494e-a873-b7fb062e42fa)
 
-We also wanted to set up a load balancer to distribute through the two servers if needed (unecessary in practical use, but good practice!). However, we could not get it working, as it needs two public subnets from different regions, which we did not realize Our vpc would only let us create a subnet for one region, shown below. Here is our screenshots:
+We also wanted to set up a load balancer to distribute through the two servers if needed (unecessary in practical use, but good practice!). However, we could not get it working, as it needs two public subnets from different regions, which we did not realize Our vpc would only let us create a subnet for one region, shown below. We realzied that having two different VPCs would not make sense for our organization who is simply using this cloud for their employee directory, so we abandoned this idea. We have attached screenshots of us trying however. Here is our screenshots:
 ![Screenshot 2024-08-17 at 9 52 28 PM](https://github.com/user-attachments/assets/b4847487-4d9e-4ad4-9903-79d3f877272d)
 ![Screenshot 2024-08-26 at 12 52 13 PM](https://github.com/user-attachments/assets/d6e63b3a-6f81-47fa-baf5-1ab7abf0a7ec)
 
