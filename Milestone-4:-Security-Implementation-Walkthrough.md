@@ -1,4 +1,4 @@
-## This Is a Long, Long Walkthrough for our Final Project's Module 4! Check the Summary for a more concise version with screenshots of testing.
+## This Is a Long, Long Walkthrough for our Final Project's Module 4! Check the Security Technical Summary for a more concise version with screenshots of testing.
 
 First, we will start with IAM Roles! Unfortunately, we have realized that we cannot implement IAM on the AWS Console as we do not have adequate privelege, but Professor Goldstein told us it was alright to simply describe what our implementation of IAM roles would be. Here is a sample screenshot of us not being able to create a user group, which we describe later:
 ![Screenshot 2024-08-25 at 7 51 00 PM](https://github.com/user-attachments/assets/6336eb83-9339-4159-859d-a2fec1c09a05)
@@ -161,5 +161,5 @@ As you can see, we cannot actually implement this because of a lack of permissio
 ![Screenshot 2024-08-26 at 3 07 56 PM](https://github.com/user-attachments/assets/cbd437dd-b258-4874-92fc-d86469d6f9ed)
 ![Screenshot 2024-08-26 at 5 02 35 PM](https://github.com/user-attachments/assets/84e98e45-b8b8-457a-b46c-83673dd4180a)
 
-As you can see, we have a clean scan! And with that, we wrap up our implementation walkthrough - check the Summary for
+As you can see, we have a clean scan! And with that, we wrap up our implementation walkthrough - check the Security Technical Summary for a quicker recap, and relevant testing screenshots.
 
