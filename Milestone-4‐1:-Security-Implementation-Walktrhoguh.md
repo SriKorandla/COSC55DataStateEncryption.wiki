@@ -134,3 +134,19 @@ Next, we were planning to use AWS Macie to discover, classify, and protect sensi
 ![Screenshot 2024-08-26 at 2 42 50 PM](https://github.com/user-attachments/assets/f6844fd2-e499-4c14-9cc9-ca6d184aa780)
 
 As you can see, AWS Rekognition has a built in face label, which is great for our use! With this, we can disgtinguish between images uploaded of employees, and other images for logos and styling that will be stored in the same bucket. However, before we get started, we need to set up AWS Lambda, which allows us to run code in response to various events, such as uploading to a s3 bucket. With a lambda function, we can trigger the Rekognition to run on the image, and then notify the administrator employees that a new file was uploaded.
+
+To wrap up, we enable AWS GuardDuty: 
+![Screenshot 2024-08-26 at 2 59 01 PM](https://github.com/user-attachments/assets/8e078850-a52e-440e-98a4-65befeade381)
+
+GuardDuty is a managed threat detection service that continuously monitors and analyzes AWS accounts and workloads for malicious or unauthorized activity. It uses machine learning,  to identify potential security threats and provides actionable insights to help you respond to them. There is two types: one that will allow for S3 Malware scans, and an entire system that will allow for comprehensive scanning of the entire environment. Although it may be overkill to have the entire system under GuardDuty, given our other integrated detection systems, we decided to enable it as such because more security is always better than less! We can also scan our instances through this:
+![Screenshot 2024-08-26 at 3 01 18 PM](https://github.com/user-attachments/assets/6748d124-1fd0-4f3e-85cc-c37ee5796f05)
+
+However, we will be scanning our s3 Buckets for malware, in case a rogue actor manages to upload malware.
+![Screenshot 2024-08-26 at 3 04 42 PM](https://github.com/user-attachments/assets/550af09f-6541-4169-8603-270ad36b7bcd)
+![Screenshot 2024-08-26 at 3 05 55 PM](https://github.com/user-attachments/assets/1128df41-cf5a-4f58-bdf6-ea452d62a1f9)
+As you can see, we cannot actually implement this because of a lack of permissions, but we would use this to secure our s3 buckets and ensure no malware was uploaded.  So, we will instead demonstrate us scanning our EC2 bastion host instance, in the case that a rogue administrator attempted to download malware:
+![Screenshot 2024-08-26 at 3 07 41 PM](https://github.com/user-attachments/assets/4e5a1491-7978-4e3d-a107-a394c12544bf)
+![Screenshot 2024-08-26 at 3 07 56 PM](https://github.com/user-attachments/assets/cbd437dd-b258-4874-92fc-d86469d6f9ed)
+
+
+
