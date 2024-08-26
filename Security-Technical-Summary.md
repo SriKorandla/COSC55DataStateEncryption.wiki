@@ -1,0 +1,1 @@
+This page will provide a quick text rundown of what we did to implement our solution. It is a less verbose version of our security walkthrough, and will contain screenshots only of relevant code snippets.
