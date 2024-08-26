@@ -71,6 +71,9 @@ However, as you can see, we do not have the proper permission to enable this buc
 We would do the same for the s3 backup bucket as well:
 ![Screenshot 2024-08-26 at 12 04 23 PM](https://github.com/user-attachments/assets/420352fa-f623-4c24-b39e-bfbf8b0b7265)
 
+Additionally, we will enable versioning on this bucket, with the idea being that maybe a picture of an employee was uploaded years back, and then a new professional headshot would wanted to be added. Normally the s3 bucket would overwrite the previous object with the same name, but we want to ensure that a backup photo could be used if needed. We can do this by going to the properties tab, and then enablign versioning.
+![Screenshot 2024-08-26 at 12 33 18 PM](https://github.com/user-attachments/assets/1e51d3c6-ac3a-4cd6-9a2d-d3a645c5c560)
+
 
 Now we will move onto CloudWatch and CloudTrail! We will start with CloudWatch, which is helps us track metrics, collect and monitor log files, and set alarms for various AWS services we have used. we do this through the command line on our instances. We will demonstrate with an application server instance, as we have previously demonstrated on our application server:
 
@@ -87,7 +90,26 @@ and start with the following commands:
 Once again, we repeated this for our instances. 
 
 
+Next, we will do Cloudtrail! We will demonstrate this in the console. We open the CloudTrail Console, and Create a trail.
+![Screenshot 2024-08-26 at 12 24 41 PM](https://github.com/user-attachments/assets/2f4fc68e-7193-4b95-ad7d-968c79523cf3)
 
+Something we learned from this is that we ourselves did not need to create a s3 bucket to store the logs, and could have had the console do it for us; however we used the already created one because we already did it. When selecting the log group shown below, we would use our hypothetical administrator group:
+
+![Screenshot 2024-08-26 at 12 25 13 PM](https://github.com/user-attachments/assets/f8a01855-3e3e-4439-94ab-b9b9caad6ff3)
+
+We would also choose to log insight events to identify potential suspicious activity, and choose to log read and write activity:
+
+![Screenshot 2024-08-26 at 12 26 39 PM](https://github.com/user-attachments/assets/d5f0b64a-26b5-4d08-9500-f184c1c5e591)
+
+Here is our final output: note that our account does not have permission to attach IAM permissions, as noted in yellow
+![Screenshot 2024-08-26 at 12 28 10 PM](https://github.com/user-attachments/assets/82fc6d0c-e59a-46e7-9cd4-4030b0f6aefc)
+
+
+Additionally, we can now see that in our backup bucket, a folder for logs was created:
+![Screenshot 2024-08-26 at 12 29 50 PM](https://github.com/user-attachments/assets/15010935-5037-4099-88a0-760848291572)
+
+
+That brings us to the end of CloudWatch and CloudTrail! 
 
 
 
