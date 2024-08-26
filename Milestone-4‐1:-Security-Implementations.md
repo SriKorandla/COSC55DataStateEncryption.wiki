@@ -23,4 +23,9 @@ As you can see, by default, it allows inbound traffic from all sources. We can r
 Now, we will set up VPC Flow logs, which will log traffic to the VPC. We can choose to log accepted or rejected traffic, or all traffic. We will choose to log all traffic. We will choose to send this to cloudWatch logs. We would also allow administrators to public flow logs, but cannot because of us not being able to create user groups and roles. Here is a flow log below.
 ![Screenshot 2024-08-25 at 8 20 11 PM](https://github.com/user-attachments/assets/ab1e07a9-034c-4910-95ba-cfe0eebb7b00)
 
-Now, we will work on encryption! Our s3 buckets are already encrypted, but now we want to encrypt our EC2 instances themselves! However, we first need to generate keys, which we will use AWS KMS for. We will create a key for the bastion host, a key for the application servers, and a key for the database servers.
+Now, we will work on encryption! Our s3 buckets are already encrypted, but now we want to encrypt our EC2 instances themselves! However, we first need to generate keys, which we will use AWS KMS for. We will create a key for the bastion host, a key for the application servers, and a key for the database servers. Here are our keys after creation (we already created a key for our bucket when setting it up):
+![Screenshot 2024-08-25 at 9 43 28 PM](https://github.com/user-attachments/assets/b48ff0e0-2d27-4503-beb9-875b6e5f9055)
+
+Now, we can move onto encrypting volumes for storage. We ran into an issue here: once you create an instance, you cannot encrypt the volume. We have to actually create a new volume, attach it to the instance, and then migrate our data over to the new volume, and tell the instance to essentially use that volume instead. We need to create snapshots of our previous volumes, and then recreate them with encryption this time.
+
+
