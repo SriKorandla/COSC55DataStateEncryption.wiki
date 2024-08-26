@@ -22,17 +22,32 @@ Capabilities, escalation plans, and response plans of incident manager: https://
 
 
 ### VPC
+Understanding subnets: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html
+
+Understanding route tables: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html
 
 ### CloudWatch
+Setup: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingSetup.html
+
+Setting up alarms: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
 
 ### CloudTrail
+Logging Insight Events: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-insights-events-with-cloudtrail.html
 
 ### Firewall Manager
+Understanding: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
 
 ### IAM
+Understanding IAM: https://www.youtube.com/watch?time_continue=1&v=pKPiPplJNak&embeds_referring_euri=https%3A%2F%2Faws.amazon.com%2F&embeds_referring_origin=https%3A%2F%2Faws.amazon.com&themeRefresh=1
 
-### KMS
+Identity: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html
+
+Good practices: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
 
 ### S3
+Bucket Policies: https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html
+
+Versioning: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
 
 ### GuardDuty
+tutorial: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_settingup.html
