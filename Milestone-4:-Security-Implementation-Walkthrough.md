@@ -149,6 +149,7 @@ However, we will be scanning our s3 Buckets for malware, in case a rogue actor m
 As you can see, we cannot actually implement this because of a lack of permissions, but we would use this to secure our s3 buckets and ensure no malware was uploaded.  So, we will instead demonstrate us scanning our EC2 bastion host instance, in the case that a rogue administrator attempted to download malware:
 ![Screenshot 2024-08-26 at 3 07 41 PM](https://github.com/user-attachments/assets/4e5a1491-7978-4e3d-a107-a394c12544bf)
 ![Screenshot 2024-08-26 at 3 07 56 PM](https://github.com/user-attachments/assets/cbd437dd-b258-4874-92fc-d86469d6f9ed)
+![Screenshot 2024-08-26 at 5 02 35 PM](https://github.com/user-attachments/assets/84e98e45-b8b8-457a-b46c-83673dd4180a)
 
-
+As you can see, we have a clean scan!
 
