@@ -30,4 +30,10 @@ We chose to enable cloudtrail through the console. Here, we enabled logging into
 
 We used both the fleet manager and incident manager.
 
+8) Lambda
+
+9) Rekognition
+
+10) GuardDuty
+
 ### Screenshots of Testing
