@@ -22,6 +22,11 @@ In the deployment plan, AWS CloudTrail will be utilized to enhance the security,
 
 
 # Actual Deployment Plan and diagram:
+Link: https://www.figma.com/design/vezLn2Z5RhGaI9w8FChBA0/COSC-55-Project-Milestone-2-Final---Figma-Drawing?node-id=0-1&t=JdSYtqYydm4PX8c2-1
+![Screenshot 2024-08-27 at 10 51 04 AM](https://github.com/user-attachments/assets/fe315b90-31fd-413a-b632-fe5253d9d620)
+
+Our actual implementation greatly differed from our planned, so we recreated a new diagram. We did not end up using an elastic load balancer, but ended up using a few more AWS resources out of curiosity. Additional resources we used were Systems Manager, Firewall Manager, Lambda, Rekognition. AWS Lambda was set up to trigger an AWS Rekognition call when an image was uploaded to the S3 bucket to determine if they contained a face, and tag accordingly.To enhance our security posture, we utilized AWS GuardDuty to continuously monitor our AWS environment for potential security threats and suspicious activities, providing proactive threat detection and alerts, while allowing for manual scans of ec2 instances and such. Additionally, we configured AWS Firewall Manager. AWS Systems Manager was instrumental in automating and managing our AWS infrastructure; we used it to help develop hypothetical escalation plans and notify certain administrators on failure of some systems. Together, these AWS services helped us build a robust and secure application infrastructure with more monitoring capabilities than our initial plan.
+
 
 
 
