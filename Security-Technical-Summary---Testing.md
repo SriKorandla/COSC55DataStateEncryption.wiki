@@ -1,0 +1,33 @@
+## This page will provide a quick text rundown of what we did to implement our solution. It is a less verbose version of our security walkthrough, and will not contain the same screenshots. However, there is a testing section on this page below!
+
+### Summary
+
+1) IAM:
+
+We created hypothetical IAM users, as our accounts do not have adequate permissions to do so. We created hypothetical accounts for our administrators, who would monitor the platform. We also created hypothetical IAM roles allowing for the application server to read from the s3 bucket of images, and a role allowing the database server to read delete and write to the s3 bucket. We hypothetically enabled MFA.
+
+2) Firewall Manager:
+
+Hypothetically, we would create WAF rules to control access based on IP addresses, protect against SQL injection and cross-site scripting (XSS) attacks, and apply these rules by attaching a Web ACL. Instead, we directly changed the inbound and outbound rules on the ACLS, to only allow traffic from the organizations private network (to prevent outsiders from sshing into the bastion host if they gain the key, and consequently, potentially having access to the entire system). We set up VPC flow logs, and chose to log all traffic and send it to the cloudWatch logs.
+
+3) AWS KMS: 
+
+We wanted to encrypt volumes (storage) on our actual instances. We created a volume encryption key for the bastion host, a key for the application servers, and a key for the database servers. We then created snapshots of our current volumes, created a new snapshot that was encrypted based off of the initial volumes, then attached those volumes to our device, and ssh'ed and made them mount on launch. We also had other encryption keys, such as for the s3 bucket.
+
+4) s3:
+
+We previously set the bucket in our module 3 to not allow any public access. We also enabled versioning
+
+5) CloudWatch:
+
+We enabled cloudwatch through the CLI for all our instances, creating a config file, and started cloudwatch on starting of the instnace.
+
+6) CloudTrail:
+
+We chose to enable cloudtrail through the console. Here, we enabled logging into our s3 bucket that was created for storing our logs. We chose to log insight events.
+
+7) AWS System Manager:
+
+We used both the fleet manager and incident manager.
+
+### Screenshots of Testing
