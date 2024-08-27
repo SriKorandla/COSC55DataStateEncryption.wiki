@@ -37,3 +37,8 @@ We used both the fleet manager and incident manager.
 10) GuardDuty
 
 ### Screenshots of Testing
+
+Because we were not able to actually create our IAM roles, it hampered a bit of our testing. However, we would still like to add some screenshots. Other in depth screenshots of testing are on our walkthrough page, if you would like to see
+
+1) Logging in S3 Bucket
+2) Image Upload Scan and Tag:
