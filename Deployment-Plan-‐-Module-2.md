@@ -1,3 +1,4 @@
+# Initial Deployment Plan and diagram:
 Link to Figma for architecture: https://www.figma.com/design/qM8nl0jNoHuFiSrpcfI3gr/COSC-55-Project-Milestone-2---Figma-Drawing?node-id=0-1&t=IQnaY51cOt2GPgnc-1
 <img width="1277" alt="Screenshot 2024-08-12 at 9 35 10 PM" src="https://github.com/user-attachments/assets/1335f56e-e6ee-4d10-b948-788c402e065e">
 
@@ -20,7 +21,7 @@ In the deployment plan, Amazon CloudWatch will be utilized to monitor the perfor
 In the deployment plan, AWS CloudTrail will be utilized to enhance the security, auditing, and governance of the AWS environment. CloudTrail will be configured to capture detailed logs of all API calls and user activities across the deployed resources, including EC2 instances,S3 buckets, and other AWS services. By recording every action taken within the AWS account, CloudTrail provides a comprehensive audit trail that can be used to monitor compliance, investigate security incidents, and track changes to the environment. For instance, CloudTrail will log events such as the creation or deletion of EC2 instances, and modifications to security groups. These logs will be stored securely in an S3 bucket, where they can be reviewed and analyzed as needed. 
 
 
-
+# Actual Deployment Plan and diagram:
 
 
 
