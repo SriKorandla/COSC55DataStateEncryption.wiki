@@ -49,4 +49,6 @@ Because we were not able to actually create our IAM roles, it hampered a bit of 
 
 4) Logging present in Logging S3 Bucket:
 5) Image Upload Scan and Tag in other Bucket:
-6) Malware scanning:
+6) Malware scanning of ec2:
+![image](https://github.com/user-attachments/assets/0a31b787-6962-427d-b526-b4199704b203)
+
