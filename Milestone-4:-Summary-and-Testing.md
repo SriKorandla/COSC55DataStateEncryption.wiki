@@ -62,10 +62,12 @@ Because we were not able to actually create our IAM roles, it hampered a bit of 
 6) Database:
 
 #### Bucket scanning and tagging 
-7) Logging present in Logging S3 Bucket:
+7) Cloudtrail Logging present in Logging S3 Bucket:
 
-8) Image Upload Scan and Tag in Image S3 Bucket:
+8) Cloudwatch console: 
 
-9) Malware scanning of ec2:
+9) Image Upload Scan and Tag in Image S3 Bucket:
+
+10) Malware scanning of ec2:
 ![image](https://github.com/user-attachments/assets/0a31b787-6962-427d-b526-b4199704b203)
 
