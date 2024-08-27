@@ -28,11 +28,15 @@ We chose to enable cloudtrail through the console. Here, we enabled logging into
 
 7) AWS System Manager:
 
-We used both the fleet manager and incident manager.
+We used both the fleet manager and incident manager. We would hypothetically use the fleet manager to issue regular software patches if needed. Wed also configured escalation plans and create notifications, so that relevant people would be notified if an issue persists for over 30 minutes. 
 
 8) Lambda and Rekognition
 
+We created a lambda function linked to our s3 bucket of images, so that when an image was uploaded, it would scan it with Rekognition, and tag if it was a face or not. This would be useful for administrators as an easy way to check what each object in the bucket is, as well as notice any suspicious behavior if Rekognition was tagging a lot of non-images.
+
 9) GuardDuty
+
+We used GuardDuty to help provide additional monitoring support, and to provide actionable recommendations in the case of suspicious activity.
 
 ### Screenshots of Testing
 
