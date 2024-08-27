@@ -18,8 +18,11 @@ For the Bastion host, although there needs to be no specific IAM roles, as it si
 
 For the application server, we need to give access to read from the S3 bucket to display photos of the employees. We also want to allow Cloudwatch and Cloudtrail logging and monitoring, which we will set up later. For the db server, we want Cloudwatch and CloudTrail as well, but also want to give write, read, and delete access so that the DB server can write/read/remove data from the bucket when a new employee is added / someone leaves. Here are the following IAM screenshots if they were to be implemented:
 
+### Multi Factor Authentication via AWS CLI
 
 Next, we will enable MFA for all users accessing the AWS console and AWS CLI, which we believe is incredibly important for security. We also cannot show this, as this requires a user to be created, which we cannot do, but we would do this hypothetically by clicking on a user, then the security credentials tab, then click enable MFA, which would then prompt the user to open up a MFA application such as Google Auth or Authy and to scan the QR code on screen if they chose a Virtual MFA device. If they did U2F, they would need to physically insert the device, and if they did hardware, they would be required to input two codes from the hardware device. We believe that a U2F key would be the best implementation for our uses.
+
+### AWS Firewall manager
 
 Next, we will use AWS Firewall manager, which is a security management service that simplifies the deployment and management of firewall rules across our mock organization for our ACLS. Note that we do not have the proper credentials to actually implement this unfortunately (shown below)
 
@@ -42,7 +45,7 @@ Now, we will set up VPC Flow logs, which will log traffic to the VPC. We can cho
 ![Screenshot 2024-08-25 at 8 20 11 PM](https://github.com/user-attachments/assets/ab1e07a9-034c-4910-95ba-cfe0eebb7b00)
 
 
-
+### Encryption
 
 Now, we will work on encryption! Our s3 buckets are already encrypted, but now we want to encrypt our EC2 instances themselves! However, we first need to generate keys, which we will use AWS KMS for. We will create a key for the bastion host, a key for the application servers, and a key for the database servers. Here are our keys after creation (we already created a key for our bucket when setting it up, and ignore the duplicates- the first time around, we accidentally created asymmetric keys, which we cannot use to encrypt volumes! We later deleted these):
 
@@ -107,6 +110,8 @@ Additionally, we will enable versioning on this bucket, with the idea being that
 ![Screenshot 2024-08-26 at 12 33 18 PM](https://github.com/user-attachments/assets/1e51d3c6-ac3a-4cd6-9a2d-d3a645c5c560)
 
 
+### CloudWatch
+
 Now we will move onto CloudWatch and CloudTrail! We will start with CloudWatch, which is helps us track metrics, collect and monitor log files, and set alarms for various AWS services we have used. we do this through the command line on our instances. We will demonstrate with an application server instance, as we have previously demonstrated on our application server:
 
 First we install the cloudwatch agent:
@@ -123,6 +128,8 @@ and start with the following commands:
 
 Once again, we repeated this for our instances. 
 
+
+### CloudTrail
 
 Next, we will do Cloudtrail! We will demonstrate this in the console. We open the CloudTrail Console, and Create a trail.
 ![Screenshot 2024-08-26 at 12 24 41 PM](https://github.com/user-attachments/assets/2f4fc68e-7193-4b95-ad7d-968c79523cf3)
@@ -144,16 +151,27 @@ Additionally, we can now see that in our backup bucket, a folder for logs was cr
 
 ![Screenshot 2024-08-26 at 12 29 50 PM](https://github.com/user-attachments/assets/15010935-5037-4099-88a0-760848291572)
 
+That brings us to the end of CloudWatch and CloudTrail!
 
-That brings us to the end of CloudWatch and CloudTrail! Now, we will use AWS Fleet Manager, a part of the Systems Manager, to streamline the administration and operational tasks of our AWS resources. It provides a suite of tools to automate common tasks, manage configurations, and maintain the environment. HOWEVER, once again, we ran into the issue with our learner account where we could not actually implement this because of our lack of roles. Ideally however, once we set up the Fleet Manager, we could use this to issue regular software patches if needed, check compliance, and automate routine tasks and processes.
+
+
+### AWS Fleet Manager - streamline admin tasks
+
+Now, we will use AWS Fleet Manager, a part of the Systems Manager, to streamline the administration and operational tasks of our AWS resources. It provides a suite of tools to automate common tasks, manage configurations, and maintain the environment. HOWEVER, once again, we ran into the issue with our learner account where we could not actually implement this because of our lack of roles. Ideally however, once we set up the Fleet Manager, we could use this to issue regular software patches if needed, check compliance, and automate routine tasks and processes.
 
 ![Screenshot 2024-08-26 at 1 12 00 PM](https://github.com/user-attachments/assets/a9990ddb-fbcb-44e8-ad6b-530bc5b49bc3)
+
+
+### AWS Incident Manager
 
 We also would like to use the AWS Incident Manager, another part of the systems manager, to determine a plan of action. It is designed to streamline incident response by providing tools to coordinate and automate response efforts, track incidents, and communicate with stakeholders.
 
 ![Screenshot 2024-08-26 at 1 14 46 PM](https://github.com/user-attachments/assets/a456924a-3e05-4023-bfff-e9ca7d57844a)
 
 Once again, we are blocked from physically implementing this, but would set up the incident manager, and create what AWS calls "runbooks" to automate their processes in the case of a given failure. We could also configure escalation policies. Most importantly, we would create notifications with the incidence manager through the contact channel feature. In Contact Channels, we can enter email, text, or even webhooks to notify. We would put the employee emails of certified administrators, and webhooks on a status website. For our escalation policies, we would escalate if an issue persists for over 30 minutes , and assign the relevant notification channels of administrators. We would then create the response plans around the notification channel and contact channel.
+
+
+AWS Rekognition/Macie and Lambda
 
 Next, we were planning to use AWS Macie to discover, classify, and protect sensitive data in our AWS environment, with the idea that it could detect faces in our images in the images s3 bucket, and give those images tags of confidentialty. We use personal identifiable information in terms of the photos in the s3 buckets, which could be a security risk if employees do not wish for that information to be public. Additionally, we may have non private information graphics in the bucket, such as images of the company logo. We wanted Macie to help us select the photos that require additional security. However, Macie can only scan documents such as text and spreadsheets to look for potential high security details, not images. So, we will use AWS Rekognition, a much lesser known AWS resource that does image and video analysis through machine learning models, and can trigger AWS Lambda through these.
 
@@ -175,6 +193,10 @@ We used the LabRole role, as we could obviously not create our own roles, and we
 Now, we go back to the S3 console, and go to the S3 Events, and create a new event notification on image upload, and select the new lambda function we created, meaning our images should now be tagged on upload: 
 
 ![Screenshot 2024-08-26 at 5 12 31 PM](https://github.com/user-attachments/assets/3fe8c84e-9e63-4fef-aa4b-48fdcaa85d8c)
+
+
+
+### AWS GuardDuty
 
 To wrap up our walkthrough, we enable AWS GuardDuty: 
 
