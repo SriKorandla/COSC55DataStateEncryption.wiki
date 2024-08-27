@@ -1,6 +1,6 @@
 ## This Is a Long, Long Walkthrough for our Final Project's Module 4! Check the Security Technical Summary for a more concise version with screenshots of testing. Additionally, check out our resources page to get the sources we used for each AWS Resource.
 
-### IAM Roles
+## IAM Roles
 
 First, we will start with IAM Roles! Unfortunately, we have realized that we cannot implement IAM on the AWS Console as we do not have adequate privelege, but Professor Goldstein told us it was alright to simply describe what our implementation of IAM roles would be. Here is a sample screenshot of us not being able to create a user group, which we describe later:
 
@@ -18,11 +18,11 @@ For the Bastion host, although there needs to be no specific IAM roles, as it si
 
 For the application server, we need to give access to read from the S3 bucket to display photos of the employees. We also want to allow Cloudwatch and Cloudtrail logging and monitoring, which we will set up later. For the db server, we want Cloudwatch and CloudTrail as well, but also want to give write, read, and delete access so that the DB server can write/read/remove data from the bucket when a new employee is added / someone leaves. Here are the following IAM screenshots if they were to be implemented:
 
-### Multi Factor Authentication via AWS CLI
+## Multi Factor Authentication via AWS CLI
 
 Next, we will enable MFA for all users accessing the AWS console and AWS CLI, which we believe is incredibly important for security. We also cannot show this, as this requires a user to be created, which we cannot do, but we would do this hypothetically by clicking on a user, then the security credentials tab, then click enable MFA, which would then prompt the user to open up a MFA application such as Google Auth or Authy and to scan the QR code on screen if they chose a Virtual MFA device. If they did U2F, they would need to physically insert the device, and if they did hardware, they would be required to input two codes from the hardware device. We believe that a U2F key would be the best implementation for our uses.
 
-### AWS Firewall manager
+## AWS Firewall manager
 
 Next, we will use AWS Firewall manager, which is a security management service that simplifies the deployment and management of firewall rules across our mock organization for our ACLS. Note that we do not have the proper credentials to actually implement this unfortunately (shown below)
 
@@ -45,7 +45,7 @@ Now, we will set up VPC Flow logs, which will log traffic to the VPC. We can cho
 ![Screenshot 2024-08-25 at 8 20 11 PM](https://github.com/user-attachments/assets/ab1e07a9-034c-4910-95ba-cfe0eebb7b00)
 
 
-### Encryption
+## Encryption
 
 Now, we will work on encryption! Our s3 buckets are already encrypted, but now we want to encrypt our EC2 instances themselves! However, we first need to generate keys, which we will use AWS KMS for. We will create a key for the bastion host, a key for the application servers, and a key for the database servers. Here are our keys after creation (we already created a key for our bucket when setting it up, and ignore the duplicates- the first time around, we accidentally created asymmetric keys, which we cannot use to encrypt volumes! We later deleted these):
 
@@ -110,7 +110,7 @@ Additionally, we will enable versioning on this bucket, with the idea being that
 ![Screenshot 2024-08-26 at 12 33 18 PM](https://github.com/user-attachments/assets/1e51d3c6-ac3a-4cd6-9a2d-d3a645c5c560)
 
 
-### CloudWatch
+## CloudWatch
 
 Now we will move onto CloudWatch and CloudTrail! We will start with CloudWatch, which is helps us track metrics, collect and monitor log files, and set alarms for various AWS services we have used. we do this through the command line on our instances. We will demonstrate with an application server instance, as we have previously demonstrated on our application server:
 
@@ -129,7 +129,7 @@ and start with the following commands:
 Once again, we repeated this for our instances. 
 
 
-### CloudTrail
+## CloudTrail
 
 Next, we will do Cloudtrail! We will demonstrate this in the console. We open the CloudTrail Console, and Create a trail.
 ![Screenshot 2024-08-26 at 12 24 41 PM](https://github.com/user-attachments/assets/2f4fc68e-7193-4b95-ad7d-968c79523cf3)
@@ -155,14 +155,14 @@ That brings us to the end of CloudWatch and CloudTrail!
 
 
 
-### AWS Fleet Manager - streamline admin tasks
+## AWS Fleet Manager - streamline admin tasks
 
 Now, we will use AWS Fleet Manager, a part of the Systems Manager, to streamline the administration and operational tasks of our AWS resources. It provides a suite of tools to automate common tasks, manage configurations, and maintain the environment. HOWEVER, once again, we ran into the issue with our learner account where we could not actually implement this because of our lack of roles. Ideally however, once we set up the Fleet Manager, we could use this to issue regular software patches if needed, check compliance, and automate routine tasks and processes.
 
 ![Screenshot 2024-08-26 at 1 12 00 PM](https://github.com/user-attachments/assets/a9990ddb-fbcb-44e8-ad6b-530bc5b49bc3)
 
 
-### AWS Incident Manager
+## AWS Incident Manager
 
 We also would like to use the AWS Incident Manager, another part of the systems manager, to determine a plan of action. It is designed to streamline incident response by providing tools to coordinate and automate response efforts, track incidents, and communicate with stakeholders.
 
@@ -196,7 +196,7 @@ Now, we go back to the S3 console, and go to the S3 Events, and create a new eve
 
 
 
-### AWS GuardDuty
+## AWS GuardDuty
 
 To wrap up our walkthrough, we enable AWS GuardDuty: 
 
