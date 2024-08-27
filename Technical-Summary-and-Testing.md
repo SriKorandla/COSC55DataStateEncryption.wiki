@@ -40,5 +40,11 @@ We used both the fleet manager and incident manager.
 
 Because we were not able to actually create our IAM roles, it hampered a bit of our testing. However, we would still like to add some screenshots. Other in depth screenshots of testing are on our walkthrough page, if you would like to see
 
-1) Logging in S3 Bucket
-2) Image Upload Scan and Tag:
+1) Proper ssh access:
+2) Proper ssh access:
+3) Proper ssh access:
+4) Encrypted volumes:
+
+4) Logging present in Logging S3 Bucket:
+5) Image Upload Scan and Tag in other Bucket:
+6) Malware scanning:
