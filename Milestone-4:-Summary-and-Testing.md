@@ -40,15 +40,32 @@ We used GuardDuty to help provide additional monitoring support, and to provide 
 
 ### Screenshots of Testing
 
-Because we were not able to actually create our IAM roles, it hampered a bit of our testing. However, we would still like to add some screenshots. Other in depth screenshots of testing are on our walkthrough page, if you would like to see
+Because we were not able to actually create our IAM roles, it hampered a bit of our testing. However, we would still like to add some screenshots. Other in depth screenshots of testing are on our walkthrough page, if you would like to see.
 
-1) Proper ssh access:
-2) Proper ssh access:
-3) Proper ssh access:
-4) Encrypted volumes:
+#### SSH Screenshots: 
 
-4) Logging present in Logging S3 Bucket:
-5) Image Upload Scan and Tag in other Bucket:
-6) Malware scanning of ec2:
+1) Proper ssh access into bastion: 
+![image](https://github.com/user-attachments/assets/80315589-97aa-477e-b946-902c241c2e9c)
+
+2) Proper ssh access into application from bastion:
+![image](https://github.com/user-attachments/assets/a9470ff3-3268-46ff-818e-1ab5955c40aa)
+
+3) Proper ssh access into database from bastion:
+![image](https://github.com/user-attachments/assets/24948a86-0e59-48f5-bd03-a3a5a4541ac2)
+
+#### Encrypted volumes of all types of instances listed:
+
+4) Bastion:
+
+5) Application:
+
+6) Database:
+
+#### Bucket scanning and tagging 
+7) Logging present in Logging S3 Bucket:
+
+8) Image Upload Scan and Tag in Image S3 Bucket:
+
+9) Malware scanning of ec2:
 ![image](https://github.com/user-attachments/assets/0a31b787-6962-427d-b526-b4199704b203)
 
