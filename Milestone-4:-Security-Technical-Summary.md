@@ -1,4 +1,4 @@
-## This page will provide a quick text rundown of what we did to implement our solution. It is a less verbose version of our security walkthrough, and will not contain the same screenshots. However, there is a testing section on this page below!
+## This page will provide a quick text rundown of what we did to implement our solution. It is a less verbose version of our security walkthrough; for screenshots of our implementations working, check the walkthrough.
 
 ### Summary
 
@@ -37,9 +37,5 @@ We created a lambda function linked to our s3 bucket of images, so that when an 
 9) GuardDuty
 
 We used GuardDuty to help provide additional monitoring support, and to provide actionable recommendations in the case of suspicious activity.
-
-### Screenshots of Testing
-
-Because we were not able to actually create our IAM roles, it hampered a bit of our testing. However, we would still like to add some screenshots. We have screenshots present in our walkthrough of testing, except for the tagging of the images if they have a face or not! Recall that in module 3, we already demonstrated strict access through the security groups, and as a result have not added that to our walkthrough. So, we will demonstrate our image tagging here.
 
 
