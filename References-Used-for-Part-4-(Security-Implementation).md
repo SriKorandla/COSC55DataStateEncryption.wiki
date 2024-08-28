@@ -6,6 +6,8 @@ used for help triggering: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-e
 
 used for help with code: https://docs.aws.amazon.com/lambda/latest/dg/with-s3-tutorial.html
 
+also used for debugging: https://stackoverflow.com/questions/49777252/adding-s3-object-tags-using-a-lambda-function
+
 
 ### Rekognition 
 For understanding capabilities: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
