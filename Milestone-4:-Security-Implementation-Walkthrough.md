@@ -201,13 +201,13 @@ Now, we go back to the S3 console, and go to the S3 Events, and create a new eve
 
 ![Screenshot 2024-08-26 at 5 12 31 PM](https://github.com/user-attachments/assets/3fe8c84e-9e63-4fef-aa4b-48fdcaa85d8c)
 
-Now we will test! First, we upload an image through our database server that has a face (a picture of Warren), and verify it shows up in the console:
+Now we will do a hypothetical test! First, we upload an image through our database server that has a face (a picture of Warren), and verify it shows up in the console:
 ![Screenshot 2024-08-27 at 9 00 00 PM](https://github.com/user-attachments/assets/eea0a627-4921-4671-ae4e-a0dfb93bc3a5)
 
 Now we wait, and then check the properties tab, and scroll down to see:
 ![Screenshot 2024-08-27 at 9 10 15 PM](https://github.com/user-attachments/assets/fb62043d-dc69-4f7e-b843-280c3e83084d)
 
-Which means tagging has worked succesfully (key of FaceDetection, with the value stating 'Face' or 'No Face')
+As you can see, there is a key of FaceDetection, with the value stating either 'Face' or 'No Face'
 
 ## AWS GuardDuty
 
