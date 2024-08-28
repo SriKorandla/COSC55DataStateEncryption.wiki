@@ -151,8 +151,11 @@ Additionally, we can now see that in our backup bucket, a folder for logs was cr
 
 ![Screenshot 2024-08-26 at 12 29 50 PM](https://github.com/user-attachments/assets/15010935-5037-4099-88a0-760848291572)
 
-That brings us to the end of CloudWatch and CloudTrail!
+And that we have our bucket populated with actual logs: 
 
+![Screenshot 2024-08-27 at 8 56 58 PM](https://github.com/user-attachments/assets/0e2f30c0-b7dd-4507-88e8-229ac358df0c)
+
+That brings us to the end of CloudWatch and CloudTrail!
 
 
 ## AWS Fleet Manager - streamline admin tasks
