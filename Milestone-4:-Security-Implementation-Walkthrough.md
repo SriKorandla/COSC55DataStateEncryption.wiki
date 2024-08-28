@@ -1,8 +1,8 @@
-## This Is a Long, Long Walkthrough for our Final Project's Module 4! Check the Security Technical Summary for a more concise version with screenshots of testing. Additionally, check out our resources page to get the sources we used for each AWS Resource.
+## This Is a Long, Long Walkthrough for our Final Project's Module 4! Check the Security Technical Summary for a more concise version without the screenshots of testing. Additionally, check out our resources page to get the sources we used for each AWS Resource.
 
 ## IAM Roles
 
-First, we will start with IAM Roles! Why do we need IAM? Well, IAM allows organizations to enforce the principle of least privilege, meaning users are granted only the access necessary to perform their job functions. This minimizes the risk of unauthorized access to sensitive data. Additionally, this helps us organize and control our organization better. Unfortunately, we have realized that we cannot implement IAM on the AWS Console as we do not have adequate privelege, but Professor Goldstein told us it was alright to simply describe what our implementation of IAM roles would be. Here is a sample screenshot of us not being able to create a user group, which we describe later:
+First, we will start with IAM Roles! Why do we need IAM? Well, IAM allows organizations to enforce the principle of least privilege, meaning users are granted only the access necessary to perform their job functions. This minimizes the risk of unauthorized access to sensitive data. Additionally, this helps us organize and control our organization better. Unfortunately, we have realized that we cannot implement IAM on the AWS Console as we do not have adequate privilege, but Professor Goldstein told us it was alright to simply describe what our implementation of IAM roles would be. Here is a sample screenshot of us not being able to create a user group, which we describe later:
 
 ![Screenshot 2024-08-25 at 7 51 00 PM](https://github.com/user-attachments/assets/6336eb83-9339-4159-859d-a2fec1c09a05)
 
@@ -233,5 +233,5 @@ As you can see, we cannot actually implement this because of a lack of permissio
 
 ![Screenshot 2024-08-26 at 5 02 35 PM](https://github.com/user-attachments/assets/84e98e45-b8b8-457a-b46c-83673dd4180a)
 
-As you can see, we have a clean scan! And with that, we wrap up our implementation walkthrough - check the Security Technical Summary for a quicker recap, and relevant testing screenshots.
+As you can see, we have a clean scan! And with that, we wrap up our implementation walkthrough - check the Security Technical Summary for a quick recap!
 
