@@ -193,7 +193,10 @@ We used the LabRole role, as we could obviously not create our own roles, and we
 
 ![Screenshot 2024-08-26 at 5 15 46 PM](https://github.com/user-attachments/assets/64fe34a6-5871-48c9-8949-7b16b45c1a4c)
 
-Now, we go back to the S3 console, and go to the S3 Events, and create a new event notification on image upload, and select the new lambda function we created, meaning our images should now be tagged on upload: 
+Youll see below, we noticed that it did not deploy properly, so we had to go back and fix some of the code. 
+![Screenshot 2024-08-27 at 9 02 00 PM](https://github.com/user-attachments/assets/6af10f3b-8864-4b54-a57d-f366ca3beec2)
+
+We got it working however! Now, we go back to the S3 console, and go to the S3 Events, and create a new event notification on image upload, and select the new lambda function we created, meaning our images should now be tagged on upload: 
 
 ![Screenshot 2024-08-26 at 5 12 31 PM](https://github.com/user-attachments/assets/3fe8c84e-9e63-4fef-aa4b-48fdcaa85d8c)
 
