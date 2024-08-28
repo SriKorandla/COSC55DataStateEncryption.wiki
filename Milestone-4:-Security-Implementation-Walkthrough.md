@@ -158,14 +158,11 @@ And that we have our bucket populated with actual logs:
 That brings us to the end of CloudWatch and CloudTrail!
 
 
-## AWS Fleet Manager - streamline admin tasks
+## AWS Systems Manager
 
 Now, we will use AWS Fleet Manager, a part of the Systems Manager, to streamline the administration and operational tasks of our AWS resources. It provides a suite of tools to automate common tasks, manage configurations, and maintain the environment. HOWEVER, once again, we ran into the issue with our learner account where we could not actually implement this because of our lack of roles. Ideally however, once we set up the Fleet Manager, we could use this to issue regular software patches if needed, check compliance, and automate routine tasks and processes.
 
 ![Screenshot 2024-08-26 at 1 12 00 PM](https://github.com/user-attachments/assets/a9990ddb-fbcb-44e8-ad6b-530bc5b49bc3)
-
-
-## AWS Incident Manager
 
 We also would like to use the AWS Incident Manager, another part of the systems manager, to determine a plan of action. It is designed to streamline incident response by providing tools to coordinate and automate response efforts, track incidents, and communicate with stakeholders.
 
@@ -174,7 +171,7 @@ We also would like to use the AWS Incident Manager, another part of the systems 
 Once again, we are blocked from physically implementing this, but would set up the incident manager, and create what AWS calls "runbooks" to automate their processes in the case of a given failure. We could also configure escalation policies. Most importantly, we would create notifications with the incidence manager through the contact channel feature. In Contact Channels, we can enter email, text, or even webhooks to notify. Setting up notifications through the Contact Channels feature in incident management is crucial for ensuring a rapid and effective response to any issues that may arise. By configuring notifications to reach certified administrators via email, text, or webhooks, we can ensure that the right people are immediately informed of incidents, allowing for swift action, minimizing downtime and mitigating potential impacts on  operations. We would put the employee emails of certified administrators, and webhooks on a status website. For our escalation policies, we would escalate if an issue persists for over 30 minutes , and assign the relevant notification channels of administrators. We would then create the response plans around the notification channel and contact channel.
 
 
-AWS Rekognition and Lambda
+## AWS Rekognition and Lambda
 
 Next, we were planning to use AWS Macie to discover, classify, and protect sensitive data in our AWS environment, with the idea that it could detect faces in our images in the images s3 bucket, and give those images tags of confidentialty. We use personal identifiable information in terms of the photos in the s3 buckets, which could be a security risk if employees do not wish for that information to be public. Additionally, we may have non private information graphics in the bucket, such as images of the company logo. We wanted Macie to help us select the photos that require additional security. However, Macie can only scan documents such as text and spreadsheets to look for potential high security details, not images. So, we will use AWS Rekognition, a much lesser known AWS resource that does image and video analysis through machine learning models, and can trigger AWS Lambda through these.
 
