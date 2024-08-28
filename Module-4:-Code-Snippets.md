@@ -23,6 +23,22 @@ sudo mount /dev/xvdf /mnt/mydata
 df -h
 ```
 
+## CloudWatch Commands: 
+
+**Installation** 
+
+```sh
+sudo yum install -y amazon-cloudwatch-agent
+```
+
+**Configure and Start Service**
+
+```sh
+sudo amazon-cloudwatch-agent-config-wizard
+sudo systemctl start amazon-cloudwatch-agent
+
+```
+
 ## Lambda function code:
 
 ```python
